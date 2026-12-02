@@ -39,7 +39,13 @@ static    HANDLE                TIME_hMMTimer;
 
 #define MMSYSTIME_MININTERVAL (1)
 #define MMSYSTIME_MAXINTERVAL (65535)
+#ifndef TIME_KILL_SYNCHRONOUS
+#define TIME_KILL_SYNCHRONOUS (0x0100)
+#endif
 #ifndef ARRAY_SIZE
+  #ifndef ARRAYSIZE
+  #define ARRAYSIZE(a) (sizeof(a)/sizeof((a)[0]))
+  #endif
 #define ARRAY_SIZE ARRAYSIZE
 #endif
 

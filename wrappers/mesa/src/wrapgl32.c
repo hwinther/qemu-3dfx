@@ -23,6 +23,9 @@
         char str[255]; wsprintf(str, "%s() %04X\n", __func__ , p); OutputDebugString(str); \
     } \
 
+#ifdef __CRT_ALIAS
+#define free __mingw_free
+#endif /* MSYS/MinGW.org GCC quirk */
 #ifdef DEBUG_GLSTUB
 static FILE *logfp = NULL;
 #define DPRINTF(fmt, ...) \
